@@ -1,0 +1,56 @@
+<html>
+<head>
+    <title>practice</title>
+    <style>
+        .a1{
+            width: 200px;
+        }
+        .b2{
+            font-weight: bold;
+        }
+        *{
+            font-family: Arial;
+            position: absolute
+            rightcalc(120);
+        }
+    </style>
+</head>
+<body>
+    <h3>Add your Shopping Lists here</h3>
+
+    <form id="myform">
+        <input type="text" id="myinput" placeholder="Please Enter your List of items" class="a1">
+        <button class="b2">Add</button>
+    </form>
+
+    <h3>Text to do List</h3>
+    <ul id="myitem"></ul>
+
+    <script>
+        var myform = document.getElementById("myform")
+        var myitem = document.getElementById("myitem")
+        var myinput = document.getElementById("myinput")
+
+        myform.addEventListener("submit", function(event) {
+            event.preventDefault()
+            createItem(myinput.value)
+        })
+
+        function createItem(inputItems) {
+            var items = `<li>
+                ${inputItems}
+                <button onclick="deleteElement(this)">Delete</button>
+            </li>`
+
+            myitem.insertAdjacentHTML("beforeend", items)
+
+            myinput.value = ""
+            myinput.focus()
+        }
+
+        function deleteElement(el) {
+            el.parentElement.remove()
+        }
+    </script>
+</body>
+</html>
